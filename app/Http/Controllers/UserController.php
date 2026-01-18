@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -18,10 +19,12 @@ class UserController extends Controller
         $fullName = $request->input('name');
         $fatherName = $request->input('father_name');
 
-        echo "Username: " . $username . "<br>";
-        echo "Email: " . $email . "<br>";
-        echo "Full Name: " . $fullName . "<br>";
-        echo "Father's Name: " . $fatherName . "<br>";
-        // return view('info');
+        // Save data to database
+        $user = User::create([
+            'username' => $username,
+            'email' => $email,
+            'name' => $fullName,
+            'father_name' => $fatherName
+        ]);
     }
 }
