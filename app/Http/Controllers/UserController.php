@@ -26,5 +26,14 @@ class UserController extends Controller
             'name' => $fullName,
             'father_name' => $fatherName
         ]);
+
+        return redirect('/users');
+    }
+
+    public function list()
+    {
+        $users = User::all();
+
+        return view('users', ['users' => $users]);
     }
 }

@@ -10,3 +10,5 @@ Route::get('/', function () {
 Route::get('/signup', [UserController::class, 'signupForm']);
 
 Route::post('/submit-form', [UserController::class, 'submitForm']);
+
+Route::get('/users', [UserController::class, 'list']);
