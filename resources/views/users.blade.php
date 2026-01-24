@@ -18,7 +18,7 @@
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->father_name }}</td>
                     <td>
-                        <a href="delete/{{ $user->id }}">Delete</a>
+                        <a href="delete/{{ $user->id }}">Delete</a> | <a href="edit/{{ $user->id }}">Edit</a>
                     </td>
                 </tr>
             @endforeach
